@@ -1,0 +1,142 @@
+.hero {
+  padding-block: var(--space-xl) var(--space-lg);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.hero__greeting {
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.hero__headline {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-md);
+}
+
+.hero__intro {
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+  max-width: 42ch;
+  margin-bottom: var(--space-md);
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.hero__secondary {
+  font-weight: 600;
+  border-bottom: 2px solid var(--color-accent-green);
+  padding-bottom: 2px;
+}
+
+/* Visual / portrait */
+.hero__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 380px;
+}
+
+.hero__portrait {
+  position: relative;
+  z-index: 2;
+  width: 280px;
+  height: 340px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-bg-alt);
+}
+
+.hero__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__blob {
+  position: absolute;
+  z-index: 1;
+  border-radius: 40% 60% 55% 45%;
+  filter: blur(2px);
+}
+
+.hero__blob--green {
+  width: 220px;
+  height: 220px;
+  background-color: var(--color-accent-green);
+  top: 10%;
+  left: 5%;
+}
+
+.hero__blob--blue {
+  width: 180px;
+  height: 180px;
+  background-color: var(--color-accent-blue);
+  bottom: 8%;
+  right: 8%;
+}
+
+/* Floating tags — backgrounds are always light, so text stays dark in both themes. */
+.hero__tag {
+  position: absolute;
+  z-index: 3;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #111111;
+  background-color: #fff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.hero__tag--1 {
+  top: 12%;
+  right: 0;
+  background-color: var(--color-accent-green);
+}
+
+.hero__tag--2 {
+  top: 45%;
+  left: -4%;
+  background-color: var(--color-accent-blue);
+}
+
+.hero__tag--3 {
+  bottom: 14%;
+  right: 4%;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-block: var(--space-lg);
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero__intro {
+    margin-inline: auto;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__visual {
+    order: -1;
+  }
+}

@@ -1,0 +1,172 @@
+/* ============================================================
+   Global styles — reset + design tokens (Phase 2 design system)
+   ============================================================ */
+
+/* --- Design tokens --- */
+:root {
+  /* Colors */
+  --color-bg: #ffffff;
+  --color-bg-alt: #f2f2f2;
+  --color-dark: #111111;
+  --color-text: #111111;
+  --color-text-muted: #6b6b6b;
+  --color-accent-blue: #7cc9f0;
+  --color-accent-green: #c8f169;
+
+  /* Typography */
+  --font-heading: 'Poppins', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* Layout */
+  --max-width: 1200px;
+  --radius-pill: 999px;
+  --radius-lg: 24px;
+
+  color-scheme: light;
+}
+
+/* --- Dark theme overrides --- */
+[data-theme='dark'] {
+  --color-bg: #0f1115;
+  --color-bg-alt: #1a1d24;
+  /* "dark" UI blocks (CTA band, marquee, pill/dark buttons) become an
+     elevated surface so they stay distinct from the page background. */
+  --color-dark: #232730;
+  --color-text: #f3f4f6;
+  --color-text-muted: #9aa0ab;
+  /* Accents are kept; they read well on both themes. */
+
+  color-scheme: dark;
+}
+
+/* Dark-mode polish: give elevated surfaces a subtle edge + lift inputs. */
+[data-theme='dark'] .project-card,
+[data-theme='dark'] .modal__dialog {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .contact__form input,
+[data-theme='dark'] .contact__form textarea {
+  background-color: var(--color-bg-alt);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Modern CSS reset --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* --- Accessibility --- */
+/* Keyboard focus indicator for any interactive element without its own. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skip link: hidden until focused, then pinned top-left. */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  background-color: var(--color-dark);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0 0 8px 0;
+  transform: translateY(-120%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Screen-reader-only utility. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Layout helpers --- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+section {
+  padding-block: var(--space-lg);
+  scroll-margin-top: 80px;
+}

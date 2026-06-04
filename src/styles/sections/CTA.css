@@ -1,0 +1,40 @@
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-dark);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.cta-band::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  bottom: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.cta-band__text {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+/* On the dark band the dark pill button would disappear — force accent. */
+.cta-band .pill-button--dark {
+  background-color: var(--color-accent-blue);
+  color: var(--color-dark);
+}
+
+.cta-band .pill-button--dark .pill-button__icon {
+  background-color: var(--color-dark);
+  color: #fff;
+}

@@ -1,0 +1,50 @@
+.marquee {
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    var(--color-dark),
+    var(--color-dark) 60%,
+    var(--color-accent-green)
+  );
+  transform: rotate(-2deg);
+  margin-block: var(--space-lg);
+  padding-block: 1rem;
+  white-space: nowrap;
+}
+
+.marquee__track {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  animation: marquee-scroll 22s linear infinite;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.marquee__star {
+  color: var(--color-accent-blue);
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    /* Track is 4x the word list; shift by one copy (25%) for a seamless loop. */
+    transform: translateX(-25%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+}

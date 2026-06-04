@@ -1,0 +1,45 @@
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.4rem 0.4rem 0.4rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pill-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.pill-button__icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  font-size: 1.1rem;
+}
+
+.pill-button--accent {
+  background-color: var(--color-accent-blue);
+  color: var(--color-dark);
+}
+
+.pill-button--accent .pill-button__icon {
+  background-color: var(--color-dark);
+  color: #fff;
+}
+
+.pill-button--dark {
+  background-color: var(--color-dark);
+  color: #fff;
+}
+
+.pill-button--dark .pill-button__icon {
+  background-color: var(--color-accent-blue);
+  color: var(--color-dark);
+}
